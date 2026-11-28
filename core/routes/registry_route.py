@@ -50,9 +50,22 @@ def run(doc: DocContext) -> StageResult:
     # ------------------------------------------------------------------
     if doc.file_type == "pdf":
         sigs = signatures.validate_signatures(doc.file_path, doc.issuer_profile)
-        if sigs:
-            evidence.append(f"Found {len(sigs)} digital signature(s)")
-            for sig in sigs:
+        # Filter out entries that are pyHanko parse errors (not real signature fields)
+        # A parse error has reason starting with "Could not read signatures" or similar
+        # and signer=None with valid=False — these mean the PDF has no readable sig structure,
+        # not that a signature was tampered.
+        real_sigs = [
+            s for s in sigs
+            if not (
+                s.get("signer") is None
+                and not s.get("valid")
+                and not s.get("intact")
+                and s.get("reason", "").startswith("Could not")
+            )
+        ]
+        if real_sigs:
+            evidence.append(f"Found {len(real_sigs)} digital signature(s)")
+            for sig in real_sigs:
                 signer = sig.get("signer") or "unknown"
                 if sig.get("valid") and sig.get("intact"):
                     if sig.get("trusted"):

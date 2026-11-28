@@ -1,0 +1,7 @@
+filename,label,tamper_type,issuer,expected_verdict
+genuine/genuine_01.pdf,GENUINE,none,demo_university,GENUINE
+genuine/genuine_02.pdf,GENUINE,none,demo_university,GENUINE
+tampered/tampered_01_swapped_name.png,TAMPERED,swapped_name,demo_university,FAKE
+tampered/tampered_02_future_date_id.png,TAMPERED,future_date_altered_id,demo_university,FAKE
+tampered/tampered_03_copy_move.png,TAMPERED,copy_move_splice,demo_university,SUSPICIOUS
+tampered/tampered_04_pasted_logo.png,TAMPERED,pasted_logo,demo_university,FAKE

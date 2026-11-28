@@ -1,0 +1,78 @@
+# Certificate Verification System — Configuration
+# Prototype scope: single-user, local, synchronous.
+
+# Verdict thresholds (risk score 0–100)
+thresholds:
+  genuine_max: 30
+  suspicious_max: 60
+  # above 60 → FAKE
+
+# Check weights for Route C scoring
+# Simulated checks have weight ≤ 0.05
+weights:
+  pdf_forensics: 0.12
+  image_forensics: 0.12
+  ai_generated_detection: 0.04   # supporting heuristic signal
+  template_matching: 0.10
+  logo_seal_verification: 0.10
+  signature_forensics: 0.08
+  font_typography: 0.10
+  metadata: 0.10
+  hash_analysis: 0.08
+  duplicate_detection: 0.06
+  ocr_consistency: 0.05
+  text_layer_consistency: 0.08
+  content_consistency: 0.10
+  physical_security: 0.00        # skipped unless photo/scan
+
+# Risk escalation rules
+escalation:
+  single_severe_fail_min_risk: 65.0       # Any check with FAIL risk >= 80 escalates total risk to at least 65
+  two_or_more_fails_min_risk: 45.0        # 2+ FAIL checks escalates total risk to at least 45 (SUSPICIOUS)
+  three_or_more_fails_min_risk: 65.0      # 3+ FAIL checks escalates total risk to at least 65 (FAKE)
+  metadata_plus_visual_tamper_min_risk: 61.0 # Editing tool in metadata + logo/sig/image FAIL -> FAKE (>=61)
+  text_layer_replacement_min_risk: 65.0   # Text layer mismatch or text over image -> FAKE (>=65)
+  max_errors_low_confidence: 3            # > 3 ERROR checks triggers low_confidence & manual review
+
+# Network safety settings
+network:
+  timeout_seconds: 10
+  max_response_bytes: 524288   # 512 KB
+  blocked_schemes:
+    - ftp
+    - file
+    - data
+  url_shorteners:
+    - bit.ly
+    - tinyurl.com
+    - t.co
+    - goo.gl
+    - ow.ly
+    - is.gd
+    - buff.ly
+    - adf.ly
+    - rb.gy
+    - short.io
+
+# Field matching thresholds (rapidfuzz ratio, 0–100)
+field_match:
+  name: 85
+  certificate_id: 95
+  date: 90
+  qualification: 80
+  issuer: 80
+
+# OCR settings
+ocr:
+  dpi: 200
+  tesseract_config: "--oem 3 --psm 6"
+
+# Mock issuer site base URL (demo/offline use)
+mock_issuer_url: "http://127.0.0.1:8765"
+
+# SQLite database path
+db_path: "cert_verify.db"
+
+# Issuer registry path
+issuer_registry_path: "reference/issuers.yaml"
+document_types_path: "reference/document_types.yaml"

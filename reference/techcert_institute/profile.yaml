@@ -1,0 +1,49 @@
+display_name: "TechCert Institute"
+aliases:
+  - "TechCert"
+  - "TechCert Institute"
+  - "TC Institute"
+  - "TECHCERT"
+document_type: course_certificate
+last_reviewed: "2024-05-15"
+trusted_domains:
+  - "verify.techcert.io"
+verification_url_pattern: "https://verify.techcert.io/check/{cert_id}"
+cert_id_regex: "^TC-[0-9]{5}$"
+date_formats:
+  - "%d/%m/%Y"
+  - "%Y-%m-%d"
+establishment_year: 2015
+
+versions:
+  - version_id: "v2024"
+    valid_from: "2024-01-01"
+    valid_to: "2026-12-31"
+    confidence: 0.90
+    specimen_count: 3
+    page_dimensions: [794, 1123]
+    orientation: "portrait"
+    aspect_ratio: 0.707
+    layout_regions:
+      logo: [0.05, 0.05, 0.18, 0.10]
+      seal: [0.75, 0.80, 0.15, 0.15]
+      signature: [0.55, 0.80, 0.25, 0.10]
+    typography:
+      title_font: "Helvetica-Bold"
+      body_font: "Helvetica"
+      primary_color: "#1A5276"
+    fixed_phrases:
+      - "TECHCERT INSTITUTE"
+      - "Professional Certification"
+      - "Certificate of Completion"
+    signatories:
+      - name: "Certification Director"
+        title: "Director"
+        valid_from: "2023-01-01"
+        valid_to: "2026-12-31"
+    id_structure:
+      prefix: "TC-"
+      digits: 5
+      year_matching: false
+    security_features:
+      - "qr_code"

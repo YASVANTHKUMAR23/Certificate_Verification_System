@@ -1,0 +1,95 @@
+# Document type profiles — define required fields and relevant checks per type.
+
+academic_degree:
+  display_name: "Academic Degree"
+  required_fields:
+    - name
+    - cert_id
+    - issue_date
+    - qualification
+  relevant_checks:
+    - pdf_forensics
+    - image_forensics
+    - ai_generated_detection
+    - template_matching
+    - logo_seal_verification
+    - signature_forensics
+    - font_typography
+    - metadata
+    - hash_analysis
+    - duplicate_detection
+    - ocr_consistency
+    - text_layer_consistency
+    - physical_security
+
+course_certificate:
+  display_name: "Course / Training Certificate"
+  required_fields:
+    - name
+    - cert_id
+    - issue_date
+    - qualification
+  relevant_checks:
+    - pdf_forensics
+    - image_forensics
+    - ai_generated_detection
+    - template_matching
+    - logo_seal_verification
+    - signature_forensics
+    - font_typography
+    - metadata
+    - hash_analysis
+    - duplicate_detection
+    - ocr_consistency
+    - text_layer_consistency
+
+professional_license:
+  display_name: "Professional License"
+  required_fields:
+    - name
+    - cert_id
+    - issue_date
+    - qualification
+    - issuer
+  relevant_checks:
+    - pdf_forensics
+    - image_forensics
+    - ai_generated_detection
+    - template_matching
+    - logo_seal_verification
+    - signature_forensics
+    - font_typography
+    - metadata
+    - hash_analysis
+    - duplicate_detection
+    - ocr_consistency
+    - text_layer_consistency
+    - physical_security
+
+government_id:
+  display_name: "Government / ID Document"
+  required_fields:
+    - name
+    - cert_id
+    - issue_date
+  relevant_checks:
+    - image_forensics
+    - template_matching
+    - logo_seal_verification
+    - metadata
+    - hash_analysis
+    - duplicate_detection
+    - text_layer_consistency
+    - physical_security
+
+unknown:
+  display_name: "Unknown / Generic"
+  required_fields: []
+  relevant_checks:
+    - pdf_forensics
+    - image_forensics
+    - metadata
+    - hash_analysis
+    - duplicate_detection
+    - text_layer_consistency
+    - ai_generated_detection

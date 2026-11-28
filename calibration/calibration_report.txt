@@ -1,0 +1,19 @@
+Certificate Verification System — Calibration Report
+===================================================
+
+Total Samples Evaluated: 6
+True Positives: 4
+True Negatives: 0
+False Positives: 2
+False Negatives: 0
+
+FAR: 0.00%
+FRR: 100.00%
+Precision: 66.67%
+Recall: 100.00%
+F1 Score: 80.00%
+
+Recommended Threshold Settings for config.yaml:
+thresholds:
+  genuine_max: 30
+  suspicious_max: 60

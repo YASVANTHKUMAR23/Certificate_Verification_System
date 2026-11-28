@@ -1,0 +1,82 @@
+# Issuer Registry — add a new issuer by adding an entry here and placing
+# asset files (logo, seal, signature, template) in reference/<issuer_id>/
+#
+# How to add a new issuer (file-only change):
+#   1. Add entry below with the required fields.
+#   2. Create folder: reference/<issuer_id>/
+#   3. Add PNG assets: logo.png, seal.png, signature.png, template.png
+#   4. Restart the app (registry reloads on startup).
+
+issuers:
+
+  demo_university:
+    display_name: "Demo University"
+    aliases:
+      - "Demo University"
+      - "DemoU"
+      - "Demo Uni"
+      - "DEMO UNIVERSITY"
+    document_type: academic_degree
+    # Trusted domains for QR/link verification (exact domain or registered subdomain)
+    trusted_domains:
+      - "verify.demouniversity.edu"
+      - "127.0.0.1:8765"
+      - "localhost:8765"
+    # URL pattern for verification; {cert_id} is substituted
+    verification_url_pattern: "http://127.0.0.1:8765/verify/{cert_id}"
+    # How to call the verification endpoint: "json" or "html"
+    api_mode: json
+    # Mapping from issuer JSON response keys to canonical field names
+    api_response_fields:
+      name: holder_name
+      cert_id: cert_id
+      date: issue_date
+      qualification: qualification
+      status: status
+    # Regex pattern for valid certificate IDs
+    cert_id_regex: "^DU-[0-9]{6}$"
+    date_formats:
+      - "%Y-%m-%d"
+    expected_fields:
+      - name
+      - cert_id
+      - issue_date
+      - qualification
+    # Asset paths (relative to project root)
+    logo_path: "reference/demo_university/logo.png"
+    seal_path: "reference/demo_university/seal.png"
+    signature_path: "reference/demo_university/signature.png"
+    template_path: "reference/demo_university/template.png"
+    # Expected layout regions (normalized 0-1 coords: [x, y, w, h])
+    layout_regions:
+      logo: [0.02, 0.02, 0.15, 0.12]
+      seal: [0.80, 0.80, 0.15, 0.15]
+      signature: [0.60, 0.80, 0.25, 0.10]
+      title: [0.20, 0.08, 0.60, 0.08]
+      name: [0.20, 0.35, 0.60, 0.08]
+
+  techcert_institute:
+    display_name: "TechCert Institute"
+    aliases:
+      - "TechCert"
+      - "TechCert Institute"
+      - "TC Institute"
+      - "TECHCERT"
+    document_type: course_certificate
+    trusted_domains:
+      - "verify.techcert.io"
+    verification_url_pattern: "https://verify.techcert.io/check/{cert_id}"
+    api_mode: html
+    cert_id_regex: "^TC-[0-9]{5}$"
+    date_formats:
+      - "%d/%m/%Y"
+      - "%Y-%m-%d"
+    expected_fields:
+      - name
+      - cert_id
+      - issue_date
+      - qualification
+    logo_path: "reference/techcert_institute/logo.png"
+    seal_path: "reference/techcert_institute/seal.png"
+    signature_path: "reference/techcert_institute/signature.png"
+    template_path: "reference/techcert_institute/template.png"

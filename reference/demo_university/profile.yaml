@@ -1,0 +1,89 @@
+display_name: "Demo University"
+aliases:
+  - "Demo University"
+  - "DemoU"
+  - "Demo Uni"
+  - "DEMO UNIVERSITY"
+document_type: academic_degree
+last_reviewed: "2024-06-01"
+trusted_domains:
+  - "verify.demouniversity.edu"
+  - "127.0.0.1:8765"
+  - "localhost:8765"
+verification_url_pattern: "http://127.0.0.1:8765/verify/{cert_id}"
+cert_id_regex: "^DU-[0-9]{6}$"
+date_formats:
+  - "%Y-%m-%d"
+establishment_year: 2000
+
+versions:
+  - version_id: "v2023"
+    valid_from: "2023-01-01"
+    valid_to: "2025-12-31"
+    confidence: 0.95
+    specimen_count: 5
+    page_dimensions: [794, 1123]
+    orientation: "portrait"
+    aspect_ratio: 0.707
+    layout_regions:
+      logo: [0.02, 0.02, 0.15, 0.12]
+      seal: [0.80, 0.80, 0.15, 0.15]
+      signature: [0.60, 0.80, 0.25, 0.10]
+      title: [0.20, 0.08, 0.60, 0.08]
+      name: [0.20, 0.35, 0.60, 0.08]
+    typography:
+      title_font: "Helvetica-Bold"
+      body_font: "Helvetica"
+      primary_color: "#003366"
+    fixed_phrases:
+      - "DEMO UNIVERSITY"
+      - "Office of the Registrar"
+      - "Certificate of Achievement"
+      - "This is to certify that"
+      - "has successfully completed the requirements for"
+      - "Demo University — Established 2000"
+    signatories:
+      - name: "University Registrar"
+        title: "Registrar"
+        valid_from: "2020-01-01"
+        valid_to: "2026-12-31"
+    id_structure:
+      prefix: "DU-"
+      digits: 6
+      year_matching: false
+    security_features:
+      - "border_rect"
+      - "qr_code"
+
+  - version_id: "v2019"
+    valid_from: "2019-01-01"
+    valid_to: "2022-12-31"
+    confidence: 0.90
+    specimen_count: 3
+    page_dimensions: [794, 1123]
+    orientation: "portrait"
+    aspect_ratio: 0.707
+    layout_regions:
+      logo: [0.05, 0.05, 0.15, 0.12]
+      seal: [0.75, 0.75, 0.15, 0.15]
+      signature: [0.55, 0.75, 0.25, 0.10]
+      title: [0.20, 0.10, 0.60, 0.08]
+      name: [0.20, 0.35, 0.60, 0.08]
+    typography:
+      title_font: "Times-Bold"
+      body_font: "Times-Roman"
+      primary_color: "#002244"
+    fixed_phrases:
+      - "DEMO UNIVERSITY"
+      - "Certificate of Achievement"
+    signatories:
+      - name: "Dean of Academic Affairs"
+        title: "Dean"
+        valid_from: "2018-01-01"
+        valid_to: "2022-12-31"
+    id_structure:
+      prefix: "DU-"
+      digits: 6
+      year_matching: false
+    security_features:
+      - "border_rect"

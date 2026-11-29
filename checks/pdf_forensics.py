@@ -125,7 +125,7 @@ def run(doc: DocContext) -> CheckResult:
                                 if span_rect.intersects(ir) and not span_rect.is_empty:
                                     has_image_over_text = True
                                     issues.append(f"Text drawn over embedded image on page {page_idx+1}: '{txt[:30]}'")
-                                    risk += 35.0
+                                    risk += 8.0
                                     regions.append([bx0/w, by0/h, span_w/w, span_h/h])
                                     break
 

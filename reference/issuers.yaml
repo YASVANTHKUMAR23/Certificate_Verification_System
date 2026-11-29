@@ -80,3 +80,87 @@ issuers:
     seal_path: "reference/techcert_institute/seal.png"
     signature_path: "reference/techcert_institute/signature.png"
     template_path: "reference/techcert_institute/template.png"
+
+  edunet_foundation:
+    display_name: "Edunet Foundation"
+    aliases:
+      - "Edunet Foundation"
+      - "edunet"
+      - "IBM SkillsBuild"
+      - "Edunet"
+    document_type: course_certificate
+    trusted_domains: []
+    cert_id_regex: "^(STU[a-f0-9]{20,}|INTERNSHIP_[a-f0-9]+)$"
+    date_formats:
+      - "%d %B %Y"
+      - "%Y-%m-%d"
+    expected_fields:
+      - name
+      - cert_id
+      - issue_date
+    template_path: "reference/edunet_foundation/template.png"
+
+  microsoft_elevate:
+    display_name: "Microsoft Elevate (AICTE)"
+    aliases:
+      - "Microsoft Elevate"
+      - "Microsoft"
+      - "Microsoft India"
+    document_type: course_certificate
+    trusted_domains: []
+    cert_id_regex: "^STU[a-f0-9]{20,}$"
+    date_formats:
+      - "%d %b %Y"
+      - "%Y-%m-%d"
+    expected_fields:
+      - name
+      - cert_id
+      - issue_date
+    template_path: "reference/microsoft_elevate/template.png"
+
+  nptel:
+    display_name: "NPTEL (IIT Kharagpur / SWAYAM)"
+    aliases:
+      - "NPTEL"
+      - "NPTEL ONLINE CERTIFICATION"
+      - "Indian Institute of Technology Kharagpur"
+      - "SWAYAM"
+    document_type: course_certificate
+    trusted_domains:
+      - "nptel.ac.in"
+      - "archive.nptel.ac.in"
+    verification_url_pattern: "https://nptel.ac.in/noc/E_Certificate/{cert_id}"
+    api_mode: html
+    cert_id_regex: "^NPTEL[0-9]{2}[A-Z]{2}[0-9]{2}S[0-9]+$"
+    date_formats:
+      - "%b-%Y"
+      - "%Y-%m-%d"
+    expected_fields:
+      - name
+      - cert_id
+      - qualification
+    template_path: "reference/nptel/template.png"
+
+  coursera_google:
+    display_name: "Google Career Certificates (Coursera)"
+    aliases:
+      - "Coursera"
+      - "Google"
+      - "Google Career Certificates"
+      - "COURSERA"
+    document_type: course_certificate
+    trusted_domains:
+      - "coursera.org"
+      - "www.coursera.org"
+    verification_url_pattern: "https://coursera.org/verify/{cert_id}"
+    api_mode: html
+    cert_id_regex: "^[A-Z0-9]{10,16}$"
+    date_formats:
+      - "%b %d, %Y"
+      - "%Y-%m-%d"
+    expected_fields:
+      - name
+      - cert_id
+      - issue_date
+      - qualification
+    template_path: "reference/coursera_google/template.png"

@@ -116,8 +116,12 @@ def run(doc: DocContext) -> CheckResult:
                                 regions.append([bx0/w, by0/h, span_w/w, span_h/h])
 
                             # Text drawn over embedded image in same region
+                            # Ignore large background/template images (> 25% of page area or > 70% page width)
                             span_rect = fitz.Rect(bbox)
+                            page_area = max(1.0, w * h)
                             for ir in img_rects:
+                                if ir.get_area() > 0.25 * page_area or ir.width > 0.70 * w:
+                                    continue
                                 if span_rect.intersects(ir) and not span_rect.is_empty:
                                     has_image_over_text = True
                                     issues.append(f"Text drawn over embedded image on page {page_idx+1}: '{txt[:30]}'")
